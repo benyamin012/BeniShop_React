@@ -1,5 +1,5 @@
+
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap");
 
 @font-face {
   font-family: iranyekan;
@@ -13,9 +13,9 @@
       url("fonts/ttf/iranyekanwebboldfanum.ttf") format("truetype");
 }
 /* Use Vazirmatn as the default Tailwind sans-serif font */
-@theme {
+/* @theme {
   --font-iranyekan: "iranyekan";
-}
+} */
 
 :root {
   --swiper-navigation-size: 30px;
