@@ -14,9 +14,36 @@ const allowedOrigins = env.CORS_ORIGIN.split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const corsOptions: cors.CorsOptions = {
+  credentials: true,
+  origin: (origin, callback) => {
+    // Allow requests without an Origin header (for example, health checks).
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    // Vite may move from 5173 to another port when the default is occupied.
+    // Keep this convenience limited to local development; production stays allowlisted.
+    if (env.NODE_ENV !== "production") {
+      try {
+        const { hostname } = new URL(origin);
+        if (hostname === "localhost" || hostname === "127.0.0.1") {
+          callback(null, true);
+          return;
+        }
+      } catch {
+        // Invalid Origin values are rejected below.
+      }
+    }
+
+    callback(null, false);
+  },
+};
+
 app.disable("x-powered-by");
 app.use(helmet());
-app.use(cors({ origin: allowedOrigins, credentials: true }));
+app.use(cors(corsOptions));
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
 
