@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap");
 
 @font-face {
   font-family: iranyekan;
@@ -22,8 +21,6 @@
   font-family: "Vazirmatn", sans-serif;
 
 }
-
-
 
 html,
 body,
